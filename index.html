@@ -790,7 +790,7 @@ const IN={
      .to('.ld-line',{opacity:0,scaleY:6,duration:.5},'rev').add(openPage,'rev+=.3');return tl}],
  4:['Deska + tag',()=>{L.classList.add('clear');L.innerHTML=`<div class="ld-bg"></div><div class="ld-disc dk"><div class="lb"></div></div><div class="ld-cl"><div class="sub"><span class="ln"><i></i></span><span class="mono">Barber · Unity · Pardubice</span></div></div>`;
    // letí přímo skutečný tag z úvodní stránky (žádná výměna dvou log → žádné cuknutí)
-   const tw=$('#hTagW'),bg=$('.ld-bg'),tl=gsap.timeline(),o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;
+   const tw=$('#hTagW'),bg=$('.ld-bg'),tl=gsap.timeline(),R=Math.hypot(innerWidth,innerHeight)/2+30,F=R*.45,o={r:-F};
    gsap.set('.h-grid',{zIndex:1001});gsap.set(tw,{x:0,y:0,scale:1,rotate:0,transformOrigin:'50% 50%'});
    const b=tw.getBoundingClientRect(),W0=Math.min(520,innerWidth*.74),sc0=W0/b.width,x0=innerWidth/2-(b.left+b.width/2),y0=innerHeight/2-(b.top+b.height*.41);
    gsap.set(tw,{x:x0,y:y0,scale:sc0});gsap.set('.ld-cl',{y:W0*.33});
@@ -801,9 +801,10 @@ const IN={
      .from('.ld-cl .sub',{opacity:0,duration:.5,ease:'power2.out'},.35)
      .to('.ld-cl .sub',{opacity:0,duration:.25},1.1)
      .addLabel('rev',1.2)
-     .to(o,{r:R,duration:1,ease:'power3.inOut',onUpdate:()=>{const m=`radial-gradient(circle at 50% 50%,transparent ${o.r}px,#000 ${o.r+2}px)`;bg.style.webkitMaskImage=m;bg.style.maskImage=m}},'rev')
-     .to('.ld-disc',{scale:3.4,opacity:0,duration:.9,ease:'power3.in'},'rev')
-     .to(tw,{x:0,y:0,scale:1,duration:1.2,ease:'expo.inOut'},'rev+=.05')
+     // měkký kruh (široký přechod, žádná ostrá hrana) + deska se jen jemně zvětší a rozplyne
+     .fromTo(o,{r:-F},{r:R,duration:1.5,ease:'power2.inOut',onUpdate:()=>{const m=`radial-gradient(circle at 50% 50%,transparent ${o.r}px,#000 ${o.r+F}px)`;bg.style.webkitMaskImage=m;bg.style.maskImage=m}},'rev')
+     .to('.ld-disc',{scale:1.5,opacity:0,duration:.8,ease:'power2.out'},'rev')
+     .to(tw,{x:0,y:0,scale:1,duration:1.4,ease:'power3.inOut'},'rev+=.05')
      .add(openPage,'rev+=.2').set('.h-grid',{clearProps:'zIndex'});return tl},true],
  5:['Deska',()=>{L.innerHTML=`<div class="ld-disc"><div class="lb">${TAG('lc5')}</div></div>`+BASE;gsap.set('#lc5 rect',{attr:{width:956}});const tl=gsap.timeline(),o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;
    tl.fromTo('.ld-disc',{scale:.5,opacity:0,rotate:-90},{scale:1,opacity:1,rotate:0,duration:.6,ease:'back.out(1.4)'},0).to('.ld-disc',{rotate:250,duration:1.3,ease:'none'},.5);count(tl,1.35);
@@ -834,7 +835,7 @@ const playIntro=v=>{if(!IN[v])v=4;if(master){master.progress(1).kill()}
 $$('#introSw button').forEach(b=>b.addEventListener('click',()=>playIntro(+b.dataset.v)));
 if(/intro/.test(location.hash))$('#introSw').style.display='flex';
 playIntro(+(location.hash.match(/intro-(\d)/)||[0,4])[1]);
-addEventListener('load',()=>ScrollTrigger.refresh());
+addEventListener('load',()=>{const f=()=>window.__introDone?ScrollTrigger.refresh():setTimeout(f,300);f()});
 gsap.delayedCall(4.5,()=>gsap.set('.h-title .ln',{overflow:'visible'}));
 }
 }
