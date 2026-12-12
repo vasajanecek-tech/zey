@@ -65,6 +65,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 .ld-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.18) 14%,transparent 20% 60%,rgba(255,255,255,.12) 64%,transparent 70%)}
 .ld-disc .lb{width:36%;aspect-ratio:1;border-radius:50%;background:#ececec;color:#000;display:grid;place-items:center;box-shadow:inset 0 0 0 4px #d2d2d2}
 #loader .ld-disc .tagsvg{width:70%}
+.ld-half.nb{background:transparent}
+.ld-c.kin>*{grid-area:1/1}
+.ld-kw{font-family:var(--disp);font-size:min(30vw,56vh);line-height:.9;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.ld-dash{position:absolute;left:0;right:0;top:50%;height:0;margin-top:-1px;border-top:2px dashed rgba(255,255,255,.6);transform:scaleX(0);transform-origin:left;z-index:3}
+.ld-sc.cut{top:50%;width:clamp(90px,12vw,150px);margin-top:calc(clamp(90px,12vw,150px)/-2);z-index:4}
+#loader>.ld-eq{z-index:2}
 .ld-ch{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .ld-w{position:absolute;left:50%;top:50%;font-family:var(--disp);text-transform:uppercase;white-space:nowrap;line-height:1;opacity:0;letter-spacing:.02em}
 .ld-sc{position:absolute;left:0;top:0;width:min(36vw,280px);color:#fff;overflow:visible;filter:drop-shadow(0 10px 30px rgba(0,0,0,.8))}
@@ -774,37 +780,31 @@ const IN={
    tl.to('#loader .ld-b,#ldBar',{opacity:0,duration:.25},'+=.05').to('.ld-line',{scaleX:1,duration:.4,ease:'power4.in'},'<').addLabel('rev','+=.08')
      .to('.ld-half.t',{yPercent:-101,duration:.95,ease:'power4.inOut'},'rev').to('.ld-half.b',{yPercent:101,duration:.95,ease:'power4.inOut'},'rev')
      .to('.ld-line',{opacity:0,scaleY:6,duration:.5},'rev').add(openPage,'rev+=.3');return tl}],
- 4:['Chaos',()=>{const cs=desk?10:5,rs=desk?6:9,rnd=gsap.utils.random,W=['FRESH','CUTS','SOUND','KENPO','FADE','UNITY','ZEY','AIRDROP','CH.O.P','PCE','STEP BY STEP','TAPER','BOOK','2026'];
-   L.classList.add('clear');L.innerHTML=`<div class="ld-tiles" style="grid-template-columns:repeat(${cs},1fr);grid-template-rows:repeat(${rs},1fr)">${'<i></i>'.repeat(cs*rs)}</div>
-   <div class="ld-ch"><span class="ld-w"></span><span class="ld-np mono">Now playing — Kenpo</span><div class="ld-disc ld-mini"><div class="lb"></div></div><div class="ld-eq">${'<i></i>'.repeat(desk?40:22)}</div>
-   <svg class="ld-sc" viewBox="0 0 200 200"><g class="b1" fill="currentColor"><path d="M100 94 196 97v4L100 106Z"/><path d="M100 100 54 120" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="40" cy="126" r="15" fill="none" stroke="currentColor" stroke-width="7"/></g><g class="b2" fill="currentColor"><path d="M100 106 196 103v-4L100 94Z"/><path d="M100 100 54 80" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="40" cy="74" r="15" fill="none" stroke="currentColor" stroke-width="7"/></g><circle cx="100" cy="100" r="4.500" fill="#f26aa3"/></svg></div>
-   <div class="ld-c">${TAG('lc4')}</div>`+BASE;
-   gsap.set('#lc4 rect',{attr:{width:956}});gsap.set('.ld-w',{xPercent:-50,yPercent:-50});
-   const sc=$('.ld-sc'),sw=sc.getBoundingClientRect().width,n=$('#ldN'),tiles=$$('.ld-tiles i'),tl=gsap.timeline();
-   gsap.set(sc,{x:-sw,y:innerHeight*.72,rotate:-28});
-   // slova bliknou na náhodných místech + probliknou dlaždice
-   for(let i=0;i<15;i++)tl.call(()=>{const w=$('.ld-w');if(!w)return;w.textContent=W[i%W.length];const out=i%3===1;
-     gsap.set(w,{left:rnd(22,78)+'%',top:rnd(22,74)+'%',rotate:rnd(-16,16),fontSize:rnd(desk?9:15,desk?24:34)+'vw',opacity:out?.9:.22,color:out?'transparent':'#fff',webkitTextStroke:out?'2px #fff':'0px #fff'});
-     for(let k=0;k<3;k++){const t=tiles[Math.random()*tiles.length|0];gsap.fromTo(t,{backgroundColor:k===0&&i%4===0?'#f26aa3':'#2a2a2a'},{backgroundColor:'#040404',duration:.3})}},null,.1+i*.095);
-   tl.set('.ld-w',{opacity:0},1.56);
-   // tag glitchuje
-   tl.fromTo('.ld-c',{opacity:0},{keyframes:{opacity:[0,1,.2,1,.5,1,.3,1,1],x:[0,-16,12,-6,18,0,-10,4,0],skewX:[0,14,-9,0,11,0,-7,0,0],scale:[1.3,1,1.08,1,1.05,1,1.1,1,1]},duration:1.5,ease:'none'},0);
-   // ekvalizér, deska, počítadlo
-   tl.to('.ld-eq i',{scaleY:()=>rnd(.15,1),duration:.11,repeat:13,yoyo:true,repeatRefresh:true,ease:'sine.inOut'},0)
-     .to('.ld-mini',{rotate:900,duration:1.75,ease:'none'},0)
-     .to({},{duration:1.4,onUpdate:()=>{n.textContent=String(Math.random()*99|0).padStart(2,'0')}},0).call(()=>{n.textContent='100'},null,1.42)
-     .to('#ldBar',{scaleX:1,duration:1.45,ease:'steps(9)'},0);
-   // nůžky proletí a stříhají, pak jeden velký střih uprostřed
-   tl.to(sc,{x:innerWidth*.62,y:innerHeight*.16,rotate:-12,duration:1.2,ease:'power2.inOut'},.12)
-     .fromTo('.ld-sc .b1',{rotate:20,svgOrigin:'100 100'},{rotate:2,duration:.085,repeat:13,yoyo:true,ease:'power1.inOut'},.12)
-     .fromTo('.ld-sc .b2',{rotate:-20,svgOrigin:'100 100'},{rotate:-2,duration:.085,repeat:13,yoyo:true,ease:'power1.inOut'},.12)
-     .to(sc,{x:innerWidth/2-sw/2,y:innerHeight/2-sw/2,rotate:0,scale:1.7,duration:.24,ease:'power3.out'},1.42)
-     .to('.ld-sc .b1',{rotate:30,duration:.2,ease:'power2.out'},1.42).to('.ld-sc .b2',{rotate:-30,duration:.2,ease:'power2.out'},1.42)
-     .to('.ld-sc .b1',{rotate:0,duration:.07,ease:'power4.in'},1.7).to('.ld-sc .b2',{rotate:0,duration:.07,ease:'power4.in'},1.7)
-     .addLabel('rev',1.77)
-     .fromTo(L,{x:-14},{x:0,duration:.35,ease:'elastic.out(1.2,.2)'},'rev')
-     .to('.ld-ch,.ld-c,#loader .ld-b,#ldBar',{opacity:0,duration:.18},'rev+=.05')
-     .to(tiles,{scale:0,rotate:()=>rnd(-120,120),opacity:0,duration:.5,ease:'power2.in',stagger:{amount:.65,from:'random'}},'rev').add(openPage,'rev+=.25');return tl}],
+ 4:['Beat & střih',()=>{const N=desk?8:5,rnd=gsap.utils.random,W=['FRESH','CUTS','FRESH','SOUND'],st='<i></i>'.repeat(N);
+   L.classList.add('clear');L.innerHTML=`<div class="ld-half nb t"><div class="ld-strips">${st}</div></div><div class="ld-half nb b"><div class="ld-strips">${st}</div></div>
+   <div class="ld-c kin"><span class="ld-kw"></span>${TAG('lc4')}</div><span class="ld-dash"></span>
+   <svg class="ld-sc cut" viewBox="0 0 200 200"><g class="b1" fill="currentColor"><path d="M100 94 196 97v4L100 106Z"/><path d="M100 100 54 120" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="40" cy="126" r="15" fill="none" stroke="currentColor" stroke-width="7"/></g><g class="b2" fill="currentColor"><path d="M100 106 196 103v-4L100 94Z"/><path d="M100 100 54 80" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="40" cy="74" r="15" fill="none" stroke="currentColor" stroke-width="7"/></g><circle cx="100" cy="100" r="4.500" fill="#f26aa3"/></svg>
+   <div class="ld-eq">${'<i></i>'.repeat(desk?40:22)}</div>`+BASE;
+   const kw=$('.ld-kw'),tg=$('#lc4').closest('svg'),sc=$('.ld-sc'),sw=sc.getBoundingClientRect().width,tl=gsap.timeline();
+   gsap.set('#lc4 rect',{attr:{width:956}});gsap.set(tg,{opacity:0});gsap.set(sc,{x:-sw*1.2});gsap.set('.ld-eq i',{scaleY:.06});
+   const beat=t=>tl.fromTo('.ld-eq i',{scaleY:()=>rnd(.35,1)},{scaleY:.06,duration:.2,ease:'power2.out',immediateRender:false},t);
+   // slova na beat → tag
+   W.forEach((w,i)=>{const t=i*.17;tl.call(()=>{kw.textContent=w;gsap.set(kw,{color:i%2?'transparent':'#fff',webkitTextStroke:i%2?'2px #fff':'0px #fff'})},null,t)
+     .fromTo(kw,{scale:1.22,opacity:1},{scale:1,duration:.16,ease:'power3.out',immediateRender:false},t);beat(t)});
+   tl.set(kw,{opacity:0},.68).fromTo(tg,{opacity:1,scale:1.5,rotate:-6},{scale:1,rotate:0,duration:.4,ease:'back.out(2)',immediateRender:false},.68);beat(.68);beat(.88);
+   count(tl,1.15);
+   // čárkovaná čára, nůžky jedou zleva doprava a za nimi se otvírají pruhy
+   tl.to('.ld-dash',{scaleX:1,duration:.25,ease:'power2.out'},.85)
+     .to(sc,{x:innerWidth+sw*.3,duration:.9,ease:'power1.inOut'},1)
+     .fromTo('.ld-sc .b1',{rotate:20,svgOrigin:'100 100'},{rotate:2,duration:.08,repeat:11,yoyo:true,ease:'power1.inOut'},1)
+     .fromTo('.ld-sc .b2',{rotate:-20,svgOrigin:'100 100'},{rotate:-2,duration:.08,repeat:11,yoyo:true,ease:'power1.inOut'},1)
+     .to('#loader .ld-b,#ldBar,#loader>.ld-eq',{opacity:0,duration:.25},1.05)
+     .addLabel('rev',1.15)
+     .to('.ld-half.t i',{yPercent:-101,duration:.7,ease:'power4.inOut',stagger:.72/N},'rev')
+     .to('.ld-half.b i',{yPercent:101,duration:.7,ease:'power4.inOut',stagger:.72/N},'rev')
+     .fromTo('.ld-dash',{clipPath:'inset(-6px 0 -6px 0%)'},{clipPath:'inset(-6px 0 -6px 100%)',duration:.9,ease:'power1.inOut',immediateRender:false},1.02)
+     .fromTo('.ld-c',{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)',duration:.45,ease:'none',immediateRender:false},1.3)
+     .add(openPage,'rev+=.25');return tl}],
  5:['Deska',()=>{L.innerHTML=`<div class="ld-disc"><div class="lb">${TAG('lc5')}</div></div>`+BASE;gsap.set('#lc5 rect',{attr:{width:956}});const tl=gsap.timeline(),o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;
    tl.fromTo('.ld-disc',{scale:.5,opacity:0,rotate:-90},{scale:1,opacity:1,rotate:0,duration:.6,ease:'back.out(1.4)'},0).to('.ld-disc',{rotate:560,duration:1.1,ease:'power2.in'},.5);count(tl,1.35);
    tl.to('#loader .ld-b,#ldBar',{opacity:0,duration:.25},'-=.2').addLabel('rev')
