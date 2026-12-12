@@ -15,7 +15,7 @@
 @font-face{font-family:'ZEY Thorn';src:url(fonts/zey-thorn-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
 :root{--bg:#070707;--line:rgba(255,255,255,.13);--mute:#8d8d8d;--w:#f4f4f4;--disp:'ZEY Thorn',Impact,'Arial Narrow',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--pad:clamp(18px,4vw,56px);--ease:cubic-bezier(.7,0,.2,1);--neon:#f26aa3;--glow:0 0 5px rgba(242,106,163,.6),0 0 16px rgba(242,106,163,.3)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scrollbar-gutter:stable;background:var(--bg);color:var(--w);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden}body.loading{overflow:hidden}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit}
 ::selection{background:#fff;color:#000}
@@ -68,7 +68,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 .ld-half.nb{background:transparent}
 .ld-bg{position:absolute;inset:0;background:#040404}
 .ld-cl{position:relative;z-index:2;display:grid;justify-items:center;gap:18px}
-#loader .ld-cl .tagsvg{width:min(520px,74vw)}
+#loader .ld-cl .tagsvg{width:min(520px,74vw);filter:drop-shadow(0 26px 50px rgba(0,0,0,.7));transform-origin:50% 50%}
 .ld-cl .ln{width:min(220px,40vw);height:2px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}.ld-cl .ln i{position:absolute;inset:0;background:var(--neon);transform:scaleX(0);transform-origin:left}
 .ld-cl .mono{color:#9a9a9a;font-size:11px}
 .ld-cl .sub{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:20px;display:grid;justify-items:center;gap:16px;white-space:nowrap}
@@ -720,7 +720,7 @@ if(fine){document.body.classList.add('cur');const c1=$('#cur'),c2=$('#cur2');con
  // 3D náklon karet
  $$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(el,{rotateY:x*9,rotateX:-y*9,transformPerspective:900,duration:.5,ease:'power3.out'})});el.addEventListener('pointerleave',()=>gsap.to(el,{rotateY:0,rotateX:0,duration:.9,ease:'elastic.out(1,.5)'}))});
  // hero paralaxa podle myši
- $('#hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to('#hTagW',{x:x*26,y:y*14,rotate:x*2.5,duration:1.1,ease:'power3.out'});gsap.to('#polar',{x:-x*22,y:-y*16,duration:1.3,ease:'power3.out'});gsap.to('.thorn-bg svg',{x:-x*50,y:-y*50,duration:1.6,ease:'power3.out'})});
+ $('#hero').addEventListener('pointermove',e=>{if(!window.__introDone)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to('#hTagW',{x:x*26,y:y*14,rotate:x*2.5,duration:1.1,ease:'power3.out'});gsap.to('#polar',{x:-x*22,y:-y*16,duration:1.3,ease:'power3.out'});gsap.to('.thorn-bg svg',{x:-x*50,y:-y*50,duration:1.6,ease:'power3.out'})});
 }
 // samolepky se dají přetahovat
 if(window.Draggable)Draggable.create('[data-drag]',{bounds:'#hero',onPress(){gsap.to(this.target,{scale:1.15,duration:.2})},onRelease(){gsap.to(this.target,{scale:1,duration:.5,ease:'elastic.out(1,.4)'})}});
@@ -789,8 +789,7 @@ const IN={
      .to('.ld-half.t',{yPercent:-101,duration:.95,ease:'power4.inOut'},'rev').to('.ld-half.b',{yPercent:101,duration:.95,ease:'power4.inOut'},'rev')
      .to('.ld-line',{opacity:0,scaleY:6,duration:.5},'rev').add(openPage,'rev+=.3');return tl}],
  4:['Deska + tag',()=>{L.classList.add('clear');L.innerHTML=`<div class="ld-bg"></div><div class="ld-disc dk"><div class="lb"></div></div><div class="ld-cl">${TAG('lc4')}<div class="sub"><span class="ln"><i></i></span><span class="mono">Barber · Unity · Pardubice</span></div></div>`;
-   const tg=$('#lc4').closest('svg'),bg=$('.ld-bg'),tl=gsap.timeline(),o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;gsap.set('#hTag',{opacity:0});
-   const d=(a,b)=>b.left+b.width/2-(a.left+a.width/2);
+   const tg=$('#lc4').closest('svg'),bg=$('.ld-bg'),tl=gsap.timeline(),fl={p:0},o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;gsap.set('#hTag',{opacity:0});let a0=null;
    tl.fromTo('.ld-disc',{scale:.7,opacity:0},{scale:1,opacity:1,duration:.6,ease:'power3.out'},0)
      .fromTo('.ld-disc',{rotate:0},{rotate:440,duration:2.2,ease:'none'},0) // 33 otáček/min
      .to('#lc4 rect',{attr:{width:956},duration:.75,ease:'power2.inOut'},.2)
@@ -801,8 +800,10 @@ const IN={
      // kruh se otevře ze středu desky, deska „proletí“ a tag doletí na své místo v hero
      .to(o,{r:R,duration:1,ease:'power3.inOut',onUpdate:()=>{const m=`radial-gradient(circle at 50% 50%,transparent ${o.r}px,#000 ${o.r+2}px)`;bg.style.webkitMaskImage=m;bg.style.maskImage=m}},'rev')
      .to('.ld-disc',{scale:3.4,opacity:0,duration:.9,ease:'power3.in'},'rev')
-     .to(tg,{x:()=>d(tg.getBoundingClientRect(),$('#hTag').getBoundingClientRect()),y:()=>{const a=tg.getBoundingClientRect(),b=$('#hTag').getBoundingClientRect();return b.top+b.height/2-(a.top+a.height/2)},scale:()=>$('#hTag').getBoundingClientRect().width/tg.getBoundingClientRect().width,duration:.85,ease:'power3.inOut'},'rev+=.05')
-     .add(openPage,'rev+=.2').set('#hTag',{opacity:1},'rev+=.9');return tl},true],
+     // tag pluje na místo: cíl se přepočítává každý snímek, takže dosedne přesně i když se stránka mezitím pohne
+     .to(fl,{p:1,duration:1.15,ease:'expo.inOut',onStart:()=>{a0=tg.getBoundingClientRect()},onUpdate:()=>{if(!a0)return;const b=$('#hTag').getBoundingClientRect(),p=fl.p;
+        gsap.set(tg,{x:(b.left+b.width/2-(a0.left+a0.width/2))*p,y:(b.top+b.height/2-(a0.top+a0.height/2))*p,scale:1+(b.width/a0.width-1)*p})}},'rev+=.05')
+     .add(openPage,'rev+=.2').set('#hTag',{opacity:1},'rev+=1.2').to({}, {duration:.05});return tl},true],
  5:['Deska',()=>{L.innerHTML=`<div class="ld-disc"><div class="lb">${TAG('lc5')}</div></div>`+BASE;gsap.set('#lc5 rect',{attr:{width:956}});const tl=gsap.timeline(),o={r:0},R=Math.hypot(innerWidth,innerHeight)/2+30;
    tl.fromTo('.ld-disc',{scale:.5,opacity:0,rotate:-90},{scale:1,opacity:1,rotate:0,duration:.6,ease:'back.out(1.4)'},0).to('.ld-disc',{rotate:250,duration:1.3,ease:'none'},.5);count(tl,1.35);
    tl.to('#loader .ld-b,#ldBar',{opacity:0,duration:.25},'-=.2').addLabel('rev')
@@ -810,9 +811,9 @@ const IN={
      .to(o,{r:R,duration:1.05,ease:'power3.inOut',onUpdate:()=>{const m=`radial-gradient(circle at 50% 50%,transparent ${o.r}px,#000 ${o.r+2}px)`;L.style.webkitMaskImage=m;L.style.maskImage=m}},'rev+=.1').add(openPage,'rev+=.4');return tl}]
 };
 const heroTL=keep=>{$('#spray').innerHTML='';return gsap.timeline()
- .fromTo('#hRect',{attr:{width:0}},{attr:{width:956},duration:keep?.01:1.3,ease:'power2.inOut'},0).add(sprayBurst,keep?.65:0)
- .fromTo('.h-tagw .ghost',{x:14,y:10,opacity:0},{x:0,y:0,opacity:1,duration:1.2,ease:'power3.out'},.3)
- .fromTo('#drips rect',{attr:{height:0}},{attr:{height:i=>[86,54,128,70,44][i%5]},duration:2.6,stagger:.18,ease:'power1.out'},.8)
+ .fromTo('#hRect',{attr:{width:0}},{attr:{width:956},duration:keep?.01:1.3,ease:'power2.inOut'},0).add(sprayBurst,keep?1.05:0)
+ .fromTo('.h-tagw .ghost',{x:14,y:10,opacity:0},{x:0,y:0,opacity:1,duration:1.2,ease:'power3.out'},keep?1.05:.3)
+ .fromTo('#drips rect',{attr:{height:0}},{attr:{height:i=>[86,54,128,70,44][i%5]},duration:2.6,stagger:.18,ease:'power1.out'},keep?1.2:.8)
  .fromTo('.thorn-bg',{opacity:0},{opacity:.1,duration:2,ease:'power2.out'},.1)
  .fromTo(hCh1,{yPercent:120,rotate:10},{yPercent:0,rotate:0,duration:1,stagger:.03,ease:'back.out(1.5)'},.7)
  .fromTo(hCh2,{yPercent:120,rotate:10},{yPercent:0,rotate:0,duration:1,stagger:.03,ease:'back.out(1.5)'},.85)
@@ -825,9 +826,9 @@ const heroTL=keep=>{$('#spray').innerHTML='';return gsap.timeline()
 let master=null;
 const playIntro=v=>{if(!IN[v])v=4;if(master){master.progress(1).kill()}
  $$('#introSw button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));$('#introNm').textContent=IN[v][0];
- lenis?lenis.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);lenis&&lenis.stop();document.body.classList.add('loading');
+ lenis?lenis.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);lenis&&lenis.stop();document.body.classList.add('loading');window.__introDone=false;gsap.set('#hTagW',{x:0,y:0,rotate:0});
  L.removeAttribute('style');L.className='';
- gsap.set('#hTag',{opacity:1});master=IN[v][1]();master.set(L,{display:'none'}).add(heroTL(IN[v][2]),'rev+=.2');
+ gsap.set('#hTag',{opacity:1});master=IN[v][1]();master.set(L,{display:'none'}).add(()=>{window.__introDone=true}).add(heroTL(IN[v][2]),'rev+=.2');
  if(/intro/.test(location.hash))try{history.replaceState(null,'','#intro-'+v)}catch(e){}};
 $$('#introSw button').forEach(b=>b.addEventListener('click',()=>playIntro(+b.dataset.v)));
 if(/intro/.test(location.hash))$('#introSw').style.display='flex';
